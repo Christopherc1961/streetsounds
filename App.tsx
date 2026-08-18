@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  FlatList,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -110,24 +110,26 @@ export default function App() {
         onSelect={setSelectedCategory}
       />
 
-      <FlatList
-        data={visibleSounds}
-        keyExtractor={(item) => item.id}
+      <ScrollView
+        style={styles.list}
         contentContainerStyle={styles.listContent}
-        renderItem={({ item }) => (
-          <SoundCard
-            sound={item}
-            isPlaying={item.id === playingId}
-            isFavorite={favorites.has(item.id)}
-            progress={item.id === playingId ? progress : 0}
-            onTogglePlay={handleTogglePlay}
-            onToggleFavorite={handleToggleFavorite}
-          />
-        )}
-        ListEmptyComponent={
+      >
+        {visibleSounds.length === 0 ? (
           <Text style={styles.empty}>No sounds in this category yet.</Text>
-        }
-      />
+        ) : (
+          visibleSounds.map((item) => (
+            <SoundCard
+              key={item.id}
+              sound={item}
+              isPlaying={item.id === playingId}
+              isFavorite={favorites.has(item.id)}
+              progress={item.id === playingId ? progress : 0}
+              onTogglePlay={handleTogglePlay}
+              onToggleFavorite={handleToggleFavorite}
+            />
+          ))
+        )}
+      </ScrollView>
 
       {playingSound && (
         <NowPlayingBar
@@ -189,9 +191,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
+  list: {
+    flex: 1,
+  },
   listContent: {
     paddingTop: theme.spacing(1),
-    paddingBottom: theme.spacing(28),
+    paddingBottom: theme.spacing(4),
   },
   empty: {
     color: theme.colors.textMuted,

@@ -15,6 +15,7 @@ export function CategoryFilter({ options, selected, onSelect }: Props) {
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
+      style={styles.scroll}
       contentContainerStyle={styles.row}
     >
       {options.map((option) => {
@@ -38,14 +39,20 @@ export function CategoryFilter({ options, selected, onSelect }: Props) {
 }
 
 const styles = StyleSheet.create({
+  scroll: {
+    flexGrow: 0,
+    flexShrink: 0,
+  },
   row: {
+    alignItems: 'center',
     gap: theme.spacing(2),
     paddingHorizontal: theme.spacing(5),
     paddingVertical: theme.spacing(3),
   },
   chip: {
+    height: 36,
+    justifyContent: 'center',
     paddingHorizontal: theme.spacing(4),
-    paddingVertical: theme.spacing(2),
     borderRadius: theme.radius.pill,
     backgroundColor: theme.colors.surfaceAlt,
     borderWidth: 1,

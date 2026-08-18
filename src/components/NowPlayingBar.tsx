@@ -53,10 +53,6 @@ export function NowPlayingBar({ sound, progress, onTogglePlay, onStop }: Props) 
 
 const styles = StyleSheet.create({
   wrapper: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
     backgroundColor: theme.colors.surfaceAlt,
     borderTopWidth: 1,
     borderTopColor: theme.colors.border,
