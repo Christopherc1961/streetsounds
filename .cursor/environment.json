@@ -1,0 +1,11 @@
+{
+  "name": "Street Sounds",
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "expo-web",
+      "command": "CI=1 npx expo start --web --port 8081"
+    }
+  ],
+  "ports": [8081]
+}
